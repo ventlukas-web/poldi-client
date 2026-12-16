@@ -6,15 +6,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 /** Tastenbelegung aller Poldi-Funktionen (Klick auf die Taste, dann neue Taste druecken). */
 public class PoldiKeysScreen extends PoldiScreen {
     private static final int W = 300;
-    private static final int[][] RANGES = {
-        {32, 32}, {39, 39}, {44, 57}, {59, 59}, {61, 61}, {65, 93}, {96, 96},
-        {256, 269}, {280, 284}, {290, 314}, {320, 336}, {340, 348}
-    };
+    // SDL-Scancodes (Minecraft 26.3): alle normalen Tasten liegen zwischen 4 und 231
+    private static final int[][] RANGES = {{4, 231}};
 
     private final Screen parent;
     private int left, top;
@@ -71,14 +68,13 @@ public class PoldiKeysScreen extends PoldiScreen {
         PoldiTheme.text(g, font, hint, left, top + 30 + NAMES.length * 22 + 36, PoldiTheme.MUTED);
 
         if (listening >= 0 && System.currentTimeMillis() - listenSince > 200) {
-            long handle = Minecraft.getInstance().getWindow().handle();
             for (int[] r : RANGES) {
                 for (int code = r[0]; code <= r[1]; code++) {
-                    if (GLFW.glfwGetKey(handle, code) != GLFW.GLFW_PRESS) continue;
-                    if (code == GLFW.GLFW_KEY_ESCAPE) { listening = -1; return; }
+                    if (!InputConstants.isKeyDown(code)) continue;
+                    if (code == InputConstants.KEY_ESCAPE) { listening = -1; return; }
                     KeyMapping k = binds()[listening];
-                    if (code == GLFW.GLFW_KEY_BACKSPACE || code == GLFW.GLFW_KEY_DELETE) k.setKey(InputConstants.UNKNOWN);
-                    else k.setKey(InputConstants.Type.KEYSYM.getOrCreate(code));
+                    if (code == InputConstants.KEY_BACKSPACE || code == InputConstants.KEY_DELETE) k.setKey(InputConstants.UNKNOWN);
+                    else k.setKey(Minecraft.getInstance().options.keyJump.getDefaultKey().getType().getOrCreate(code));
                     apply();
                     listening = -1;
                     return;

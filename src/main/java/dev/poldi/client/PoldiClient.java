@@ -20,7 +20,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 /** Einstiegspunkt des Poldi Clients: Tasten, HUD, Befehle, Wasserzeichen. */
 public class PoldiClient implements ClientModInitializer {
@@ -48,15 +47,15 @@ public class PoldiClient implements ClientModInitializer {
         HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, id("hud"), PoldiHud::render);
 
         KeyMapping.Category cat = KeyMapping.Category.register(id("main"));
-        openMenu = key("menu", GLFW.GLFW_KEY_RIGHT_SHIFT, cat);
-        calcKey = key("calc", GLFW.GLFW_KEY_UNKNOWN, cat);
-        macroKey = key("macro", GLFW.GLFW_KEY_UNKNOWN, cat);
-        hudEditKey = key("hudedit", GLFW.GLFW_KEY_UNKNOWN, cat);
-        glassKey = key("glass", GLFW.GLFW_KEY_UNKNOWN, cat);
-        waypointKey = key("waypoint", GLFW.GLFW_KEY_UNKNOWN, cat);
-        PoldiMisc.zoomKey = key("zoom", GLFW.GLFW_KEY_C, cat);
-        PoldiMisc.fullbrightKey = key("fullbright", GLFW.GLFW_KEY_UNKNOWN, cat);
-        PoldiMisc.autoClickKey = key("autoclick", GLFW.GLFW_KEY_UNKNOWN, cat);
+        openMenu = key("menu", InputConstants.KEY_RSHIFT, cat);
+        calcKey = key("calc", InputConstants.UNKNOWN.getValue(), cat);
+        macroKey = key("macro", InputConstants.UNKNOWN.getValue(), cat);
+        hudEditKey = key("hudedit", InputConstants.UNKNOWN.getValue(), cat);
+        glassKey = key("glass", InputConstants.UNKNOWN.getValue(), cat);
+        waypointKey = key("waypoint", InputConstants.UNKNOWN.getValue(), cat);
+        PoldiMisc.zoomKey = key("zoom", InputConstants.KEY_C, cat);
+        PoldiMisc.fullbrightKey = key("fullbright", InputConstants.UNKNOWN.getValue(), cat);
+        PoldiMisc.autoClickKey = key("autoclick", InputConstants.UNKNOWN.getValue(), cat);
 
         ClientLifecycleEvents.CLIENT_STARTED.register(c -> {
             PoldiPerf.apply();
@@ -261,7 +260,7 @@ public class PoldiClient implements ClientModInitializer {
     }
 
     private static KeyMapping key(String name, int code, KeyMapping.Category cat) {
-        return KeyMappingHelper.registerKeyMapping(new KeyMapping("key." + ID + "." + name, InputConstants.Type.KEYSYM, code, cat));
+        return KeyMappingHelper.registerKeyMapping(new KeyMapping("key." + ID + "." + name, code, cat));
     }
 
     public static void setScreen(Screen s) { Minecraft.getInstance().gui.setScreen(s); }

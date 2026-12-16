@@ -21,7 +21,7 @@ jobs:
         run: |
           LOADER=$(curl -s https://meta.fabricmc.net/v2/versions/loader | jq -r '[.[]|select(.stable)][0].version')
           FAPI=$(curl -s -G 'https://api.modrinth.com/v2/project/fabric-api/version' \
-            --data-urlencode 'game_versions=["26.2"]' --data-urlencode 'loaders=["fabric"]' | jq -r '.[0].version_number')
+            --data-urlencode 'game_versions=["26.3"]' --data-urlencode 'loaders=["fabric"]' | jq -r '.[0].version_number')
           if [ -n "$LOADER" ] && [ "$LOADER" != "null" ]; then sed -i "s/^loader_version=.*/loader_version=$LOADER/" gradle.properties; fi
           if [ -n "$FAPI" ] && [ "$FAPI" != "null" ]; then sed -i "s/^fabric_api_version=.*/fabric_api_version=$FAPI/" gradle.properties; fi
       - name: Xvfb + Mesa

@@ -22,7 +22,7 @@ import java.util.Locale;
  */
 public final class PoldiUpdater {
     public static final String REPO = "ventlukas-web/poldi-client";
-    private static final String API = "https://api.github.com/repos/" + REPO + "/releases/latest";
+    private static final String API = "https://api.github.com/repos/" + REPO + "/releases?per_page=30";
     public static volatile String state = "nicht geprüft";
     private static boolean started, hookAdded;
 
@@ -74,7 +74,15 @@ public final class PoldiUpdater {
                 .header("Accept", "application/vnd.github+json").header("User-Agent", "PoldiClient")
                 .timeout(Duration.ofSeconds(15)).build(), HttpResponse.BodyHandlers.ofString());
             if (r.statusCode() != 200) { state = "kein Release gefunden"; if (manual) notify("Update: kein Release gefunden.", PoldiTheme.MUTED); return; }
-            JsonObject rel = JsonParser.parseString(r.body()).getAsJsonObject();
+            // Nur Builds fuer die eigene Minecraft-Version (z. B. 26.3), sonst wuerde z. B. ein 26.2-Client eine 26.3-Jar laden
+            String mcv = FabricLoader.getInstance().getModContainer("minecraft").map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("");
+            JsonObject rel = null;
+            for (var e : JsonParser.parseString(r.body()).getAsJsonArray()) {
+                JsonObject o = e.getAsJsonObject();
+                String body = o.has("body") && !o.get("body").isJsonNull() ? o.get("body").getAsString() : "";
+                if (o.get("tag_name").getAsString().startsWith("build-") && body.contains("Minecraft " + mcv + ".")) { rel = o; break; }
+            }
+            if (rel == null) { state = "kein Release für " + mcv; if (manual) notify("Update: kein Release für " + mcv + ".", PoldiTheme.MUTED); return; }
             String tag = rel.get("tag_name").getAsString();
             int latest = buildNo(tag), mine = buildNo(currentVersion());
             if (latest <= mine) { state = "aktuell (" + currentVersion() + ")"; if (manual) notify("Poldi Client ist aktuell.", PoldiTheme.GOOD); return; }

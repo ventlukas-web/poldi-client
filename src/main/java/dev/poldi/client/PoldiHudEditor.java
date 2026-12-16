@@ -4,7 +4,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.Map;
 
@@ -69,8 +68,7 @@ public class PoldiHudEditor extends PoldiScreen {
 
     @Override
     protected void extra(GuiGraphicsExtractor g, int mx, int my) {
-        long handle = Minecraft.getInstance().getWindow().handle();
-        boolean down = GLFW.glfwGetMouseButton(handle, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
+        boolean down = Minecraft.getInstance().mouseHandler.isLeftPressed();
         PoldiConfig cfg = PoldiConfig.get();
 
         if (down && !wasDown && !overButton(mx, my)) {

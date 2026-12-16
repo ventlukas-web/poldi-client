@@ -13,8 +13,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import org.lwjgl.glfw.GLFW;
-import org.lwjgl.glfw.GLFWMouseButtonCallback;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -146,17 +144,11 @@ public final class PoldiMisc {
         for (int i = 0; i < n; i++) guiClick(win, btn);
     }
 
-    private static GLFWMouseButtonCallback mouseCb;
-
-    /** Synthetischer Klick (Druecken + Loslassen) ueber den echten Maus-Callback des Spiels. */
+    /** Synthetischer Klick (Druecken + Loslassen) direkt ueber den Maus-Handler des Spiels. */
     private static void guiClick(long win, int btn) {
-        if (mouseCb == null) {
-            mouseCb = GLFW.glfwSetMouseButtonCallback(win, null);
-            GLFW.glfwSetMouseButtonCallback(win, mouseCb);
-        }
-        if (mouseCb == null) return;
-        mouseCb.invoke(win, btn, GLFW.GLFW_PRESS, 0);
-        mouseCb.invoke(win, btn, GLFW.GLFW_RELEASE, 0);
+        var mb = new net.minecraft.client.input.MouseButtonInfo(btn == 1 ? com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT : com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0);
+        Minecraft.getInstance().mouseHandler.onButton(win, mb, com.mojang.blaze3d.platform.InputConstants.PRESS);
+        Minecraft.getInstance().mouseHandler.onButton(win, mb, com.mojang.blaze3d.platform.InputConstants.RELEASE);
     }
 
     // ---------- Anti-Leak ----------
