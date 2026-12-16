@@ -1,0 +1,450 @@
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:23: error: package org.lwjgl.glfw does not exist
+import org.lwjgl.glfw.GLFW;
+                     ^
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiHudEditor.java:7: error: package org.lwjgl.glfw does not exist
+import org.lwjgl.glfw.GLFW;
+                     ^
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMisc.java:16: error: package org.lwjgl.glfw does not exist
+import org.lwjgl.glfw.GLFW;
+                     ^
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMisc.java:17: error: package org.lwjgl.glfw does not exist
+import org.lwjgl.glfw.GLFWMouseButtonCallback;
+                     ^
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMisc.java:149: error: cannot find symbol
+    private static GLFWMouseButtonCallback mouseCb;
+                   ^
+  symbol:   class GLFWMouseButtonCallback
+  location: class PoldiMisc
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiKeysScreen.java:9: error: package org.lwjgl.glfw does not exist
+import org.lwjgl.glfw.GLFW;
+                     ^
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:6: error: package org.lwjgl.glfw does not exist
+import org.lwjgl.glfw.GLFW;
+                     ^
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiPvp.java:13: error: package org.lwjgl.glfw does not exist
+import org.lwjgl.glfw.GLFW;
+                     ^
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:51: error: cannot find symbol
+        openMenu = key("menu", GLFW.GLFW_KEY_RIGHT_SHIFT, cat);
+                               ^
+  symbol:   variable GLFW
+  location: class PoldiClient
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:52: error: cannot find symbol
+        calcKey = key("calc", GLFW.GLFW_KEY_UNKNOWN, cat);
+                              ^
+  symbol:   variable GLFW
+  location: class PoldiClient
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:53: error: cannot find symbol
+        macroKey = key("macro", GLFW.GLFW_KEY_UNKNOWN, cat);
+                                ^
+  symbol:   variable GLFW
+  location: class PoldiClient
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:54: error: cannot find symbol
+        hudEditKey = key("hudedit", GLFW.GLFW_KEY_UNKNOWN, cat);
+                                    ^
+  symbol:   variable GLFW
+  location: class PoldiClient
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:55: error: cannot find symbol
+        glassKey = key("glass", GLFW.GLFW_KEY_UNKNOWN, cat);
+                                ^
+  symbol:   variable GLFW
+  location: class PoldiClient
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:56: error: cannot find symbol
+        waypointKey = key("waypoint", GLFW.GLFW_KEY_UNKNOWN, cat);
+                                      ^
+  symbol:   variable GLFW
+  location: class PoldiClient
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:57: error: cannot find symbol
+        PoldiMisc.zoomKey = key("zoom", GLFW.GLFW_KEY_C, cat);
+                                        ^
+  symbol:   variable GLFW
+  location: class PoldiClient
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:58: error: cannot find symbol
+        PoldiMisc.fullbrightKey = key("fullbright", GLFW.GLFW_KEY_UNKNOWN, cat);
+                                                    ^
+  symbol:   variable GLFW
+  location: class PoldiClient
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:59: error: cannot find symbol
+        PoldiMisc.autoClickKey = key("autoclick", GLFW.GLFW_KEY_UNKNOWN, cat);
+                                                  ^
+  symbol:   variable GLFW
+  location: class PoldiClient
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:264: error: cannot find symbol
+        return KeyMappingHelper.registerKeyMapping(new KeyMapping("key." + ID + "." + name, InputConstants.Type.KEYSYM, code, cat));
+                                                                                                               ^
+  symbol:   variable KEYSYM
+  location: class Type
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMacro.java:49: error: package org.lwjgl.glfw does not exist
+        return org.lwjgl.glfw.GLFW.glfwGetKey(w, org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_SHIFT) == 1
+                                                               ^
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMacro.java:49: error: package org.lwjgl.glfw does not exist
+        return org.lwjgl.glfw.GLFW.glfwGetKey(w, org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_SHIFT) == 1
+                             ^
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMacro.java:50: error: package org.lwjgl.glfw does not exist
+            || org.lwjgl.glfw.GLFW.glfwGetKey(w, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_SHIFT) == 1;
+                                                               ^
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMacro.java:50: error: package org.lwjgl.glfw does not exist
+            || org.lwjgl.glfw.GLFW.glfwGetKey(w, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_SHIFT) == 1;
+                             ^
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiHudEditor.java:73: error: cannot find symbol
+        boolean down = GLFW.glfwGetMouseButton(handle, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
+                                                       ^
+  symbol:   variable GLFW
+  location: class PoldiHudEditor
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiHudEditor.java:73: error: cannot find symbol
+        boolean down = GLFW.glfwGetMouseButton(handle, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
+                       ^
+  symbol:   variable GLFW
+  location: class PoldiHudEditor
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiHudEditor.java:73: error: cannot find symbol
+        boolean down = GLFW.glfwGetMouseButton(handle, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
+                                                                                       ^
+  symbol:   variable GLFW
+  location: class PoldiHudEditor
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMisc.java:154: error: cannot find symbol
+            mouseCb = GLFW.glfwSetMouseButtonCallback(win, null);
+                      ^
+  symbol:   variable GLFW
+  location: class PoldiMisc
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMisc.java:155: error: cannot find symbol
+            GLFW.glfwSetMouseButtonCallback(win, mouseCb);
+            ^
+  symbol:   variable GLFW
+  location: class PoldiMisc
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMisc.java:158: error: cannot find symbol
+        mouseCb.invoke(win, btn, GLFW.GLFW_PRESS, 0);
+                                 ^
+  symbol:   variable GLFW
+  location: class PoldiMisc
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMisc.java:159: error: cannot find symbol
+        mouseCb.invoke(win, btn, GLFW.GLFW_RELEASE, 0);
+                                 ^
+  symbol:   variable GLFW
+  location: class PoldiMisc
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiKeysScreen.java:77: error: cannot find symbol
+                    if (GLFW.glfwGetKey(handle, code) != GLFW.GLFW_PRESS) continue;
+                        ^
+  symbol:   variable GLFW
+  location: class PoldiKeysScreen
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiKeysScreen.java:77: error: cannot find symbol
+                    if (GLFW.glfwGetKey(handle, code) != GLFW.GLFW_PRESS) continue;
+                                                         ^
+  symbol:   variable GLFW
+  location: class PoldiKeysScreen
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiKeysScreen.java:78: error: cannot find symbol
+                    if (code == GLFW.GLFW_KEY_ESCAPE) { listening = -1; return; }
+                                ^
+  symbol:   variable GLFW
+  location: class PoldiKeysScreen
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiKeysScreen.java:80: error: cannot find symbol
+                    if (code == GLFW.GLFW_KEY_BACKSPACE || code == GLFW.GLFW_KEY_DELETE) k.setKey(InputConstants.UNKNOWN);
+                                ^
+  symbol:   variable GLFW
+  location: class PoldiKeysScreen
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiKeysScreen.java:80: error: cannot find symbol
+                    if (code == GLFW.GLFW_KEY_BACKSPACE || code == GLFW.GLFW_KEY_DELETE) k.setKey(InputConstants.UNKNOWN);
+                                                                   ^
+  symbol:   variable GLFW
+  location: class PoldiKeysScreen
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiKeysScreen.java:81: error: cannot find symbol
+                    else k.setKey(InputConstants.Type.KEYSYM.getOrCreate(code));
+                                                     ^
+  symbol:   variable KEYSYM
+  location: class Type
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:27: error: cannot find symbol
+            if (hidden) { GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_NORMAL); hidden = false; }
+                                                     ^
+  symbol:   variable GLFW
+  location: class PoldiCursor
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:27: error: cannot find symbol
+            if (hidden) { GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_NORMAL); hidden = false; }
+                                                                       ^
+  symbol:   variable GLFW
+  location: class PoldiCursor
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:27: error: cannot find symbol
+            if (hidden) { GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_NORMAL); hidden = false; }
+                          ^
+  symbol:   variable GLFW
+  location: class PoldiCursor
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:30: error: cannot find symbol
+        if (GLFW.glfwGetInputMode(win, GLFW.GLFW_CURSOR) != GLFW.GLFW_CURSOR_HIDDEN) GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_HIDDEN);
+                                       ^
+  symbol:   variable GLFW
+  location: class PoldiCursor
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:30: error: cannot find symbol
+        if (GLFW.glfwGetInputMode(win, GLFW.GLFW_CURSOR) != GLFW.GLFW_CURSOR_HIDDEN) GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_HIDDEN);
+            ^
+  symbol:   variable GLFW
+  location: class PoldiCursor
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:30: error: cannot find symbol
+        if (GLFW.glfwGetInputMode(win, GLFW.GLFW_CURSOR) != GLFW.GLFW_CURSOR_HIDDEN) GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_HIDDEN);
+                                                            ^
+  symbol:   variable GLFW
+  location: class PoldiCursor
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:30: error: cannot find symbol
+        if (GLFW.glfwGetInputMode(win, GLFW.GLFW_CURSOR) != GLFW.GLFW_CURSOR_HIDDEN) GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_HIDDEN);
+                                                                                                                ^
+  symbol:   variable GLFW
+  location: class PoldiCursor
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:30: error: cannot find symbol
+        if (GLFW.glfwGetInputMode(win, GLFW.GLFW_CURSOR) != GLFW.GLFW_CURSOR_HIDDEN) GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_HIDDEN);
+                                                                                                                                  ^
+  symbol:   variable GLFW
+  location: class PoldiCursor
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:30: error: cannot find symbol
+        if (GLFW.glfwGetInputMode(win, GLFW.GLFW_CURSOR) != GLFW.GLFW_CURSOR_HIDDEN) GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_HIDDEN);
+                                                                                     ^
+  symbol:   variable GLFW
+  location: class PoldiCursor
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiPvp.java:65: error: cannot find symbol
+            boolean l = GLFW.glfwGetMouseButton(win, 0) == GLFW.GLFW_PRESS, r = GLFW.glfwGetMouseButton(win, 1) == GLFW.GLFW_PRESS;
+                        ^
+  symbol:   variable GLFW
+  location: class PoldiPvp
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiPvp.java:65: error: cannot find symbol
+            boolean l = GLFW.glfwGetMouseButton(win, 0) == GLFW.GLFW_PRESS, r = GLFW.glfwGetMouseButton(win, 1) == GLFW.GLFW_PRESS;
+                                                           ^
+  symbol:   variable GLFW
+  location: class PoldiPvp
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiPvp.java:65: error: cannot find symbol
+            boolean l = GLFW.glfwGetMouseButton(win, 0) == GLFW.GLFW_PRESS, r = GLFW.glfwGetMouseButton(win, 1) == GLFW.GLFW_PRESS;
+                                                                                ^
+  symbol:   variable GLFW
+  location: class PoldiPvp
+/home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiPvp.java:65: error: cannot find symbol
+            boolean l = GLFW.glfwGetMouseButton(win, 0) == GLFW.GLFW_PRESS, r = GLFW.glfwGetMouseButton(win, 1) == GLFW.GLFW_PRESS;
+                                                                                                                   ^
+  symbol:   variable GLFW
+  location: class PoldiPvp
+48 errors
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMisc.java:149: error: cannot find symbol
+      private static GLFWMouseButtonCallback mouseCb;
+                     ^
+    symbol:   class GLFWMouseButtonCallback
+    location: class PoldiMisc
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:51: error: cannot find symbol
+          openMenu = key("menu", GLFW.GLFW_KEY_RIGHT_SHIFT, cat);
+                                 ^
+    symbol:   variable GLFW
+    location: class PoldiClient
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:52: error: cannot find symbol
+          calcKey = key("calc", GLFW.GLFW_KEY_UNKNOWN, cat);
+                                ^
+    symbol:   variable GLFW
+    location: class PoldiClient
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:53: error: cannot find symbol
+          macroKey = key("macro", GLFW.GLFW_KEY_UNKNOWN, cat);
+                                  ^
+    symbol:   variable GLFW
+    location: class PoldiClient
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:54: error: cannot find symbol
+          hudEditKey = key("hudedit", GLFW.GLFW_KEY_UNKNOWN, cat);
+                                      ^
+    symbol:   variable GLFW
+    location: class PoldiClient
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:55: error: cannot find symbol
+          glassKey = key("glass", GLFW.GLFW_KEY_UNKNOWN, cat);
+                                  ^
+    symbol:   variable GLFW
+    location: class PoldiClient
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:56: error: cannot find symbol
+          waypointKey = key("waypoint", GLFW.GLFW_KEY_UNKNOWN, cat);
+                                        ^
+    symbol:   variable GLFW
+    location: class PoldiClient
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:57: error: cannot find symbol
+          PoldiMisc.zoomKey = key("zoom", GLFW.GLFW_KEY_C, cat);
+                                          ^
+    symbol:   variable GLFW
+    location: class PoldiClient
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:58: error: cannot find symbol
+          PoldiMisc.fullbrightKey = key("fullbright", GLFW.GLFW_KEY_UNKNOWN, cat);
+                                                      ^
+    symbol:   variable GLFW
+    location: class PoldiClient
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:59: error: cannot find symbol
+          PoldiMisc.autoClickKey = key("autoclick", GLFW.GLFW_KEY_UNKNOWN, cat);
+                                                    ^
+    symbol:   variable GLFW
+    location: class PoldiClient
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:264: error: cannot find symbol
+          return KeyMappingHelper.registerKeyMapping(new KeyMapping("key." + ID + "." + name, InputConstants.Type.KEYSYM, code, cat));
+                                                                                                                 ^
+    symbol:   variable KEYSYM
+    location: class Type
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiHudEditor.java:73: error: cannot find symbol
+          boolean down = GLFW.glfwGetMouseButton(handle, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
+                                                         ^
+    symbol:   variable GLFW
+    location: class PoldiHudEditor
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiHudEditor.java:73: error: cannot find symbol
+          boolean down = GLFW.glfwGetMouseButton(handle, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
+                         ^
+    symbol:   variable GLFW
+    location: class PoldiHudEditor
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiHudEditor.java:73: error: cannot find symbol
+          boolean down = GLFW.glfwGetMouseButton(handle, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
+                                                                                         ^
+    symbol:   variable GLFW
+    location: class PoldiHudEditor
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMisc.java:154: error: cannot find symbol
+              mouseCb = GLFW.glfwSetMouseButtonCallback(win, null);
+                        ^
+    symbol:   variable GLFW
+    location: class PoldiMisc
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMisc.java:155: error: cannot find symbol
+              GLFW.glfwSetMouseButtonCallback(win, mouseCb);
+              ^
+    symbol:   variable GLFW
+    location: class PoldiMisc
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMisc.java:158: error: cannot find symbol
+          mouseCb.invoke(win, btn, GLFW.GLFW_PRESS, 0);
+                                   ^
+    symbol:   variable GLFW
+    location: class PoldiMisc
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMisc.java:159: error: cannot find symbol
+          mouseCb.invoke(win, btn, GLFW.GLFW_RELEASE, 0);
+                                   ^
+    symbol:   variable GLFW
+    location: class PoldiMisc
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiKeysScreen.java:77: error: cannot find symbol
+                      if (GLFW.glfwGetKey(handle, code) != GLFW.GLFW_PRESS) continue;
+                          ^
+    symbol:   variable GLFW
+    location: class PoldiKeysScreen
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiKeysScreen.java:77: error: cannot find symbol
+                      if (GLFW.glfwGetKey(handle, code) != GLFW.GLFW_PRESS) continue;
+                                                           ^
+    symbol:   variable GLFW
+    location: class PoldiKeysScreen
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiKeysScreen.java:78: error: cannot find symbol
+                      if (code == GLFW.GLFW_KEY_ESCAPE) { listening = -1; return; }
+                                  ^
+    symbol:   variable GLFW
+    location: class PoldiKeysScreen
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiKeysScreen.java:80: error: cannot find symbol
+                      if (code == GLFW.GLFW_KEY_BACKSPACE || code == GLFW.GLFW_KEY_DELETE) k.setKey(InputConstants.UNKNOWN);
+                                  ^
+    symbol:   variable GLFW
+    location: class PoldiKeysScreen
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiKeysScreen.java:80: error: cannot find symbol
+                      if (code == GLFW.GLFW_KEY_BACKSPACE || code == GLFW.GLFW_KEY_DELETE) k.setKey(InputConstants.UNKNOWN);
+                                                                     ^
+    symbol:   variable GLFW
+    location: class PoldiKeysScreen
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiKeysScreen.java:81: error: cannot find symbol
+                      else k.setKey(InputConstants.Type.KEYSYM.getOrCreate(code));
+                                                       ^
+    symbol:   variable KEYSYM
+    location: class Type
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:27: error: cannot find symbol
+              if (hidden) { GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_NORMAL); hidden = false; }
+                                                       ^
+    symbol:   variable GLFW
+    location: class PoldiCursor
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:27: error: cannot find symbol
+              if (hidden) { GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_NORMAL); hidden = false; }
+                                                                         ^
+    symbol:   variable GLFW
+    location: class PoldiCursor
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:27: error: cannot find symbol
+              if (hidden) { GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_NORMAL); hidden = false; }
+                            ^
+    symbol:   variable GLFW
+    location: class PoldiCursor
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:30: error: cannot find symbol
+          if (GLFW.glfwGetInputMode(win, GLFW.GLFW_CURSOR) != GLFW.GLFW_CURSOR_HIDDEN) GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_HIDDEN);
+                                         ^
+    symbol:   variable GLFW
+    location: class PoldiCursor
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:30: error: cannot find symbol
+          if (GLFW.glfwGetInputMode(win, GLFW.GLFW_CURSOR) != GLFW.GLFW_CURSOR_HIDDEN) GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_HIDDEN);
+              ^
+    symbol:   variable GLFW
+    location: class PoldiCursor
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:30: error: cannot find symbol
+          if (GLFW.glfwGetInputMode(win, GLFW.GLFW_CURSOR) != GLFW.GLFW_CURSOR_HIDDEN) GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_HIDDEN);
+                                                              ^
+    symbol:   variable GLFW
+    location: class PoldiCursor
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:30: error: cannot find symbol
+          if (GLFW.glfwGetInputMode(win, GLFW.GLFW_CURSOR) != GLFW.GLFW_CURSOR_HIDDEN) GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_HIDDEN);
+                                                                                                                  ^
+    symbol:   variable GLFW
+    location: class PoldiCursor
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:30: error: cannot find symbol
+          if (GLFW.glfwGetInputMode(win, GLFW.GLFW_CURSOR) != GLFW.GLFW_CURSOR_HIDDEN) GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_HIDDEN);
+                                                                                                                                    ^
+    symbol:   variable GLFW
+    location: class PoldiCursor
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:30: error: cannot find symbol
+          if (GLFW.glfwGetInputMode(win, GLFW.GLFW_CURSOR) != GLFW.GLFW_CURSOR_HIDDEN) GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_HIDDEN);
+                                                                                       ^
+    symbol:   variable GLFW
+    location: class PoldiCursor
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiPvp.java:65: error: cannot find symbol
+              boolean l = GLFW.glfwGetMouseButton(win, 0) == GLFW.GLFW_PRESS, r = GLFW.glfwGetMouseButton(win, 1) == GLFW.GLFW_PRESS;
+                          ^
+    symbol:   variable GLFW
+    location: class PoldiPvp
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiPvp.java:65: error: cannot find symbol
+              boolean l = GLFW.glfwGetMouseButton(win, 0) == GLFW.GLFW_PRESS, r = GLFW.glfwGetMouseButton(win, 1) == GLFW.GLFW_PRESS;
+                                                             ^
+    symbol:   variable GLFW
+    location: class PoldiPvp
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiPvp.java:65: error: cannot find symbol
+              boolean l = GLFW.glfwGetMouseButton(win, 0) == GLFW.GLFW_PRESS, r = GLFW.glfwGetMouseButton(win, 1) == GLFW.GLFW_PRESS;
+                                                                                  ^
+    symbol:   variable GLFW
+    location: class PoldiPvp
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiPvp.java:65: error: cannot find symbol
+              boolean l = GLFW.glfwGetMouseButton(win, 0) == GLFW.GLFW_PRESS, r = GLFW.glfwGetMouseButton(win, 1) == GLFW.GLFW_PRESS;
+                                                                                                                     ^
+    symbol:   variable GLFW
+    location: class PoldiPvp
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiClient.java:23: error: package org.lwjgl.glfw does not exist
+  import org.lwjgl.glfw.GLFW;
+                       ^
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiHudEditor.java:7: error: package org.lwjgl.glfw does not exist
+  import org.lwjgl.glfw.GLFW;
+                       ^
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMisc.java:16: error: package org.lwjgl.glfw does not exist
+  import org.lwjgl.glfw.GLFW;
+                       ^
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMisc.java:17: error: package org.lwjgl.glfw does not exist
+  import org.lwjgl.glfw.GLFWMouseButtonCallback;
+                       ^
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiKeysScreen.java:9: error: package org.lwjgl.glfw does not exist
+  import org.lwjgl.glfw.GLFW;
+                       ^
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiCursor.java:6: error: package org.lwjgl.glfw does not exist
+  import org.lwjgl.glfw.GLFW;
+                       ^
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiPvp.java:13: error: package org.lwjgl.glfw does not exist
+  import org.lwjgl.glfw.GLFW;
+                       ^
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMacro.java:49: error: package org.lwjgl.glfw does not exist
+          return org.lwjgl.glfw.GLFW.glfwGetKey(w, org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_SHIFT) == 1
+                                                                 ^
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMacro.java:49: error: package org.lwjgl.glfw does not exist
+          return org.lwjgl.glfw.GLFW.glfwGetKey(w, org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_SHIFT) == 1
+                               ^
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMacro.java:50: error: package org.lwjgl.glfw does not exist
+              || org.lwjgl.glfw.GLFW.glfwGetKey(w, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_SHIFT) == 1;
+                                                                 ^
+  /home/runner/work/poldi-client/poldi-client/src/main/java/dev/poldi/client/PoldiMacro.java:50: error: package org.lwjgl.glfw does not exist
+              || org.lwjgl.glfw.GLFW.glfwGetKey(w, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_SHIFT) == 1;
+                               ^
+  48 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 10s
