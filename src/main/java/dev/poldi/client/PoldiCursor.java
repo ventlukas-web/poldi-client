@@ -3,7 +3,6 @@ package dev.poldi.client;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import org.lwjgl.glfw.GLFW;
 
 /** Eigener Mauszeiger in allen Menues: Der System-Cursor wird versteckt, stattdessen zeichnet der Client eine Form im Poldi-Design. */
 public final class PoldiCursor {
@@ -21,13 +20,12 @@ public final class PoldiCursor {
 
     private static void draw(GuiGraphicsExtractor ctx, Minecraft mc, int mx, int my) {
         PoldiConfig cfg = PoldiConfig.get();
-        long win = mc.getWindow().handle();
         int style = Math.floorMod(cfg.cursorStyle, STYLES.length);
         if (style == 0) {
-            if (hidden) { GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_NORMAL); hidden = false; }
+            if (hidden) { org.lwjgl.sdl.SDLMouse.SDL_ShowCursor(); hidden = false; }
             return;
         }
-        if (GLFW.glfwGetInputMode(win, GLFW.GLFW_CURSOR) != GLFW.GLFW_CURSOR_HIDDEN) GLFW.glfwSetInputMode(win, GLFW.GLFW_CURSOR, GLFW.GLFW_CURSOR_HIDDEN);
+        if (org.lwjgl.sdl.SDLMouse.SDL_CursorVisible()) org.lwjgl.sdl.SDLMouse.SDL_HideCursor();
         hidden = true;
 
         float sc = SIZES[Math.floorMod(cfg.cursorSize, SIZES.length)];

@@ -10,7 +10,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayDeque;
 
@@ -61,8 +60,7 @@ public final class PoldiPvp {
         if (mc.player == null) return;
         long now = System.currentTimeMillis();
         if (mc.gui.screen() == null) {
-            long win = mc.getWindow().handle();
-            boolean l = GLFW.glfwGetMouseButton(win, 0) == GLFW.GLFW_PRESS, r = GLFW.glfwGetMouseButton(win, 1) == GLFW.GLFW_PRESS;
+            boolean l = mc.mouseHandler.isLeftPressed(), r = mc.mouseHandler.isRightPressed();
             if (l && !pl) L.add(now);
             if (r && !pr) R.add(now);
             pl = l; pr = r;
