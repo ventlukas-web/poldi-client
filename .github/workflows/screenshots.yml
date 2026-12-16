@@ -40,7 +40,7 @@ jobs:
           ls api
       - name: Minecraft starten und Screenshots machen
         shell: bash
-        run: set -o pipefail; gradle runClientGameTest --no-daemon --stacktrace 2>&1 | tee shots.log
+        run: set -o pipefail; timeout 1200 xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" gradle runClientGameTest --no-daemon --stacktrace 2>&1 | tee shots.log
       - name: Screenshots in Branch screenshots ablegen
         if: always()
         shell: bash
