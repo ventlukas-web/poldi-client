@@ -17,11 +17,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.5.1
-      - name: Neueste Versionen fuer 26.2 holen
+      - name: Neueste Versionen fuer die MC-Version holen
         run: |
+          MC=$(grep "^minecraft_version=" gradle.properties | cut -d= -f2); echo "MC=$MC" >> $GITHUB_ENV
           LOADER=$(curl -s https://meta.fabricmc.net/v2/versions/loader | jq -r '[.[]|select(.stable)][0].version')
           FAPI=$(curl -s -G 'https://api.modrinth.com/v2/project/fabric-api/version' \
-            --data-urlencode 'game_versions=["26.2"]' --data-urlencode 'loaders=["fabric"]' | jq -r '.[0].version_number')
+            --data-urlencode "game_versions=[\"$MC\"]" --data-urlencode 'loaders=["fabric"]' | jq -r '.[0].version_number')
           echo "loader=$LOADER fabric-api=$FAPI"
           if [ -n "$LOADER" ] && [ "$LOADER" != "null" ]; then sed -i "s/^loader_version=.*/loader_version=$LOADER/" gradle.properties; fi
           if [ -n "$FAPI" ] && [ "$FAPI" != "null" ]; then sed -i "s/^fabric_api_version=.*/fabric_api_version=$FAPI/" gradle.properties; fi
@@ -59,5 +60,5 @@ jobs:
           gh release create "build-${{ github.run_number }}" \
             "build/libs/poldi-client-1.0.${{ github.run_number }}.jar" \
             --title "Poldi Client 1.0.${{ github.run_number }}" \
-            --notes "Automatischer Build fuer Minecraft 26.2. Der Client aktualisiert sich beim naechsten Start selbst." \
-            --latest
+            --notes "Automatischer Build fuer Minecraft ${{ env.MC }}. Der Client aktualisiert sich beim naechsten Start selbst." \
+            --latest=false

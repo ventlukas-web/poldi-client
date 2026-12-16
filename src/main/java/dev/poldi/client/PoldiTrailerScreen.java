@@ -205,7 +205,7 @@ public class PoldiTrailerScreen extends PoldiScreen {
                 logo(-34, -88, 68);
                 text("POLDI", 0, -10, 0xFFFFFF, 34, 1, true, 1);
                 text("CLIENT", 0, 28, P, 22, 1, true, 1);
-                text("Minecraft 26.2 · Fabric", 0, 62, MUT, 9, 1, false, 1);
+                text("Minecraft 26.3 · Fabric", 0, 62, MUT, 9, 1, false, 1);
             }
             case 1 -> {
                 slideFrame("Mod-Menü", "Right Shift");

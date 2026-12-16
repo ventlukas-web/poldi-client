@@ -9,7 +9,7 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.BiConsumer;
 
-/** Laedt Minecraft (Hauptversion 26.2) + Fabric + Poldi Client Mod + Fabric API und baut den Startbefehl. */
+/** Laedt Minecraft (Hauptversion 26.3) + Fabric + Poldi Client Mod + Fabric API und baut den Startbefehl. */
 public final class Installer {
     private Installer() {}
 
@@ -195,7 +195,7 @@ public final class Installer {
         Files.createDirectories(mods());
         // Toasty Client gehoert nicht in den Poldi Launcher
         try (var s = Files.list(mods())) { for (Path p : (Iterable<Path>) s::iterator) if (p.getFileName().toString().startsWith("toasty-client")) Files.deleteIfExists(p); }
-        // Poldi Client Mod: nur fuer die Hauptversion (26.2); eingebaute Jar sofort, Update aus dem GitHub-Release
+        // Poldi Client Mod: nur fuer die Hauptversion (26.3); eingebaute Jar sofort, Update aus dem GitHub-Release
         if (Config.mc.equals(Config.CLIENT_MC)) {
             if (!hasJar(MOD)) extractBundled();
             try {
@@ -244,6 +244,7 @@ public final class Installer {
         for (Object o : Json.arr(Json.parse(Http.get("https://api.github.com/repos/" + Config.CLIENT_REPO + "/releases?per_page=30", Map.of("Accept", "application/vnd.github+json"))))) {
             Map<String, Object> r = Json.obj(o);
             if (Boolean.TRUE.equals(r.get("draft"))) continue;
+            if (!Json.str(r.get("body")).contains("Minecraft " + Config.CLIENT_MC + ".")) continue; // nur Builds fuer die Hauptversion
             for (Object x : Json.arr(r.get("assets"))) { String nm = Json.str(Json.obj(x).get("name")); if (nm.startsWith(MOD) && nm.endsWith(".jar")) return r; }
         }
         throw new IOException("kein Release mit " + MOD + "-Jar gefunden");

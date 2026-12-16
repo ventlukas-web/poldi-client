@@ -16,7 +16,7 @@ import java.util.List;
 
 import static dev.poldi.launcher.Cloud.*;
 
-/** Poldi Client Launcher: alle Minecraft-Versionen mit Fabric, Hauptversion 26.2 mit Poldi Client Mod, rotes Design. */
+/** Poldi Client Launcher: alle Minecraft-Versionen mit Fabric, Hauptversion 26.3 mit Poldi Client Mod, rotes Design. */
 public final class Main extends JPanel {
     static final int W = 980, H = 620;
     final Config cfg = Config.load();
@@ -571,9 +571,9 @@ public final class Main extends JPanel {
         System.setProperty("java.awt.headless", "true");
         Files.createDirectories(new File(dir).toPath());
         Main m = new Main(); m.setSize(W, H); m.doLayout();
-        m.newsText.setText("Poldi Client\n\n- Rotes Design\n- Hauptversion 26.2");
+        m.newsText.setText("Poldi Client\n\n- Rotes Design\n- Hauptversion 26.3");
         m.status.setText("Bibliotheken 214/320"); m.greet.setText("Hi, 6po");
-        m.modInfo.setText("Minecraft 26.2 · Fabric"); m.modList.add(m.modRow("Sodium  ·  jellysquid3", "Moderne Rendering-Engine für bessere FPS", "Installieren", () -> {})); m.modList.add(m.modRow("Lithium  ·  jellysquid3", "Server- und Client-Optimierungen", "Installieren", () -> {})); m.modList.add(m.modRow("Iris Shaders  ·  coderbot", "Shader-Unterstützung", "Installieren", () -> {})); m.bar.v = 0.42; m.accLabel.setText("6po"); m.accBtn.setText("Abmelden");
+        m.modInfo.setText("Minecraft 26.3 · Fabric"); m.modList.add(m.modRow("Sodium  ·  jellysquid3", "Moderne Rendering-Engine für bessere FPS", "Installieren", () -> {})); m.modList.add(m.modRow("Lithium  ·  jellysquid3", "Server- und Client-Optimierungen", "Installieren", () -> {})); m.modList.add(m.modRow("Iris Shaders  ·  coderbot", "Shader-Unterstützung", "Installieren", () -> {})); m.bar.v = 0.42; m.accLabel.setText("6po"); m.accBtn.setText("Abmelden");
         for (int t = 0; t < 5; t++) {
             m.show(t);
             BufferedImage img = new BufferedImage(W, H, BufferedImage.TYPE_INT_ARGB);

@@ -7,7 +7,7 @@ import java.util.*;
 
 /** Einstellungen + gespeicherter Account in %APPDATA%\PoldiLauncher\config.json */
 public final class Config {
-    public static final String CLIENT_MC = "26.2"; // Hauptversion: Poldi Client Mod ist dafuer gebaut
+    public static final String CLIENT_MC = "26.3"; // Hauptversion: Poldi Client Mod ist dafuer gebaut
     public static String mc = CLIENT_MC;           // gewählte Minecraft-Version
     public static final String LAUNCHER_REPO = "ventlukas-web/poldi-client";
     public static final String CLIENT_REPO = LAUNCHER_REPO; // Poldi-Mod liegt im Release poldi-launcher-latest
