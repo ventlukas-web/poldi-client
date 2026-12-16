@@ -13,12 +13,19 @@ jobs:
         with: { distribution: temurin, java-version: 25 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: 9.5.1 }
-      - name: dump
-        shell: bash
+      - name: versions
         run: |
+          FAPI=$(curl -s -G 'https://api.modrinth.com/v2/project/fabric-api/version' --data-urlencode 'game_versions=["26.3"]' --data-urlencode 'loaders=["fabric"]' | jq -r '.[0].version_number')
+          LOADER=$(curl -s https://meta.fabricmc.net/v2/versions/loader | jq -r '[.[]|select(.stable)][0].version')
+          echo "FAPI=$FAPI LOADER=$LOADER"
+          sed -i "s/^fabric_api_version=.*/fabric_api_version=$FAPI/; s/^loader_version=.*/loader_version=$LOADER/" gradle.properties
+      - name: dump
+        shell: bash {0}
+        run: |
+          gradle compileJava --no-daemon -q > compile.txt 2>&1
           gradle dependencies --configuration compileClasspath --no-daemon -q > deps.txt 2>&1 || true
-          J=$(find .gradle -name "minecraft-merged*26.3*.jar" | grep -v sources | head -1); echo "JAR=$J"
-          mkdir -p api; grep -i "lwjgl\|sdl\|glfw" deps.txt | sort -u > api/libs.txt
+          J=$(find .gradle ~/.gradle -name "minecraft-merged*26.3*.jar" 2>/dev/null | grep -v sources | head -1); echo "JAR=$J"
+          mkdir -p api; cp compile.txt gradle.properties api/; grep -i "lwjgl\|sdl\|glfw" deps.txt | sort -u > api/libs.txt
           find ~/.gradle/caches -name "*.jar" | grep -i "lwjgl\|sdl" | sort -u >> api/libs.txt
           for c in com.mojang.blaze3d.platform.InputConstants com.mojang.blaze3d.platform.Window net.minecraft.client.MouseHandler net.minecraft.client.KeyboardHandler com.mojang.blaze3d.platform.InputConstants\$Key net.minecraft.client.input.MouseButtonInfo; do
             javap -p -constants -cp "$J" "$c" > "api/$c.txt" 2>&1 || true; done
